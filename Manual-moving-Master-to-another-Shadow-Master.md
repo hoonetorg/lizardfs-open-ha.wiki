@@ -16,8 +16,8 @@ or
 ## Quick, but therefore probably dirty
 `lizardfs-admin stop-master-without-saving-metadata localhost 9421`
 
-## Remove VIP from old master
-### f.e.:
+# Remove VIP from old master
+## f.e.:
 `ip a d <VIP/VIPMASK> dev <VIPDEVICE>`
 
 # Starting old Master as shadow
