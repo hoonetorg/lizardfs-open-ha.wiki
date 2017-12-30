@@ -8,7 +8,9 @@ MASTER_HOST = <VIP>
 
 ## Slow and clean
 `systemctl stop lizardfs-master.service`
+
 or
+
 `mfsmaster -o ha-cluster-managed stop`
 
 ## Quick, but therefore probably dirty
@@ -20,5 +22,7 @@ or
 
 # Starting old Master as shadow
 `systemctl start lizardfs-master.service`
+
 or
-``
+
+`mfsmaster -o ha-cluster-managed -o initial-personality=shadow start`
