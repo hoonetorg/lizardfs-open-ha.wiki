@@ -26,3 +26,17 @@ or
 or
 
 `mfsmaster -o ha-cluster-managed -o initial-personality=shadow start`
+
+# Checking transaction counter on all hosts and decide where to start new master
+```
+lizardfs-admin metadataserver-status --porcelain <server1> 9421
+shadow	connected	2416308
+lizardfs-admin metadataserver-status --porcelain <server2> 9421
+shadow	connected	2416308
+lizardfs-admin metadataserver-status --porcelain <server3> 9421
+shadow	connected	2416308
+```
+## master can be started on any of the 3 nodes
+# promote master
+`echo "hoonetorg"|lizardfs-admin promote-shadow <new_master_IP_or_hostname> 9421`
+
