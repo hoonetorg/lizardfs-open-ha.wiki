@@ -29,14 +29,17 @@ or
 
 # Checking transaction counter on all hosts and decide where to start new master
 ```
-lizardfs-admin metadataserver-status --porcelain <server1> 9421
-shadow	connected	2416308
-lizardfs-admin metadataserver-status --porcelain <server2> 9421
-shadow	connected	2416308
+lizardfs-admin metadataserver-status --porcelain <server1> 9421 (old master)
+shadow	disconnected	0
+lizardfs-admin metadataserver-status --porcelain <server2> 9421 (new master)
+shadow	disconnected	2416308
 lizardfs-admin metadataserver-status --porcelain <server3> 9421
-shadow	connected	2416308
+shadow	disconnected	2416308
 ```
-## master can be started on any of the 3 nodes
+## master can be started on <server2> or <server3>
+
 # promote master
 `echo "hoonetorg"|lizardfs-admin promote-shadow <new_master_IP_or_hostname> 9421`
 
+# assign VIP to new master
+`ip a a <VIP/VIPMASK> dev <VIPDEVICE>`
