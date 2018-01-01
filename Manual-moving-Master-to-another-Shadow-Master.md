@@ -13,7 +13,7 @@ or
 
 `mfsmaster -o ha-cluster-managed stop`
 
-## Quick, but therefore probably dirty
+## Quick, but therefore probably dirty (possible to run this command on any of the master servers)
 `lizardfs-admin stop-master-without-saving-metadata <old-Master:master-IP> 9421`
 
 # Remove VIP from old Master (on old Master:master)
