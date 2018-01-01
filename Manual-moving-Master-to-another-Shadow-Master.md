@@ -20,6 +20,12 @@ or
 ## f.e.:
 `ip a d <VIP/VIPMASK> dev <VIPDEVICE>`
 
+# Checking max transaction counter with mfsmetarestore (on each Master) 
+`mfsmetarestore -g -d /var/lib/mfs`
+
+# Additionally restore metadata at best with mfsmetarestore (on old Master:master)
+`mfsmetarestore -a -d /var/lib/mfs`
+
 # Starting old Master as shadow (on old Master:master)
 `systemctl start lizardfs-master.service`
 
@@ -36,6 +42,7 @@ shadow	disconnected	2416308
 lizardfs-admin metadataserver-status --porcelain <server3> 9421 (possible new master)
 shadow	disconnected	2416308
 ```
+
 ## master can be started on `<server2>` or `<server3>`
 
 # promote master (on any Master server)
